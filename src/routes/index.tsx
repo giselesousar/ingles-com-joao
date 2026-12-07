@@ -164,10 +164,7 @@ function Index() {
 
       <section id="destaques" className="border-t">
         <div className="mx-auto max-w-5xl px-6 py-20">
-          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-            Informações em destaque
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map((h) => (
               <div key={h.label} className="rounded-xl border bg-card p-6">
                 <span className={`block h-1 w-10 rounded-full ${h.accent}`} />
