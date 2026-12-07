@@ -8,12 +8,11 @@ export function ReservaForm() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     setStatus("sending");
-    const email = String(fd.get("email") ?? "").trim();
     const { error } = await supabase.from("inscricoes").insert({
       nome: String(fd.get("nome") ?? "").trim(),
       whatsapp: String(fd.get("whatsapp") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
       nivel: String(fd.get("nivel") ?? "iniciante"),
-      ...(email ? { email } : {}),
     });
     setStatus(error ? "error" : "ok");
   }
@@ -40,8 +39,8 @@ export function ReservaForm() {
         <input name="whatsapp" type="tel" required minLength={8} maxLength={30} placeholder="(11) 99999-9999" className={input} />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold">
-        E-mail <span className="font-normal text-muted-foreground">(opcional)</span>
-        <input name="email" type="email" maxLength={200} className={input} />
+        E-mail
+        <input name="email" type="email" required maxLength={200} className={input} />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold">
         Nível

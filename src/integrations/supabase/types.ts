@@ -17,7 +17,7 @@ export type Database = {
       inscricoes: {
         Row: {
           created_at: string
-          email: string | null
+          email: string
           id: string
           nivel: string
           nome: string
@@ -26,7 +26,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
-          email?: string | null
+          email: string
           id?: string
           nivel: string
           nome: string
@@ -34,7 +34,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          email?: string | null
+          email?: string
           id?: string
           nivel?: string
           nome?: string
