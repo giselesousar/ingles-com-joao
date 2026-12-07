@@ -97,10 +97,31 @@ const faqs: { q: string; a: ReactNode }[] = [
 
 const faqColumns = [faqs.slice(0, 6), faqs.slice(6)];
 
-const facts = [
-  { n: "5", l: "meses de curso" },
-  { n: "2x", l: "aulas ao vivo por semana" },
-  { n: "19h", l: "aulas à noite" },
+const highlights = [
+  {
+    label: "Duração",
+    value: "5 meses",
+    detail: "de curso, com aulas toda semana",
+    accent: "bg-brand-red",
+  },
+  {
+    label: "Aulas ao vivo",
+    value: "2x",
+    detail: "por semana, com o professor",
+    accent: "bg-brand-blue",
+  },
+  {
+    label: "Turmas pequenas",
+    value: "4 alunos",
+    detail: "por turma",
+    accent: "bg-brand-red",
+  },
+  {
+    label: "Valor do curso",
+    value: "R$ 160",
+    detail: "por mês, pago via Pix",
+    accent: "bg-brand-blue",
+  },
 ];
 
 function ReserveButton() {
@@ -139,15 +160,28 @@ function Index() {
         <div className="mt-10">
           <ReserveButton />
         </div>
+      </section>
 
-        <dl className="mt-20 grid gap-8 border-t pt-10 sm:grid-cols-3">
-          {facts.map((f) => (
-            <div key={f.l}>
-              <dt className="text-4xl font-extrabold text-foreground">{f.n}</dt>
-              <dd className="mt-1 font-display text-muted-foreground">{f.l}</dd>
-            </div>
-          ))}
-        </dl>
+      <section id="destaques" className="border-t">
+        <div className="mx-auto max-w-5xl px-6 py-20">
+          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+            Informações em destaque
+          </h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map((h) => (
+              <div key={h.label} className="rounded-xl border bg-card p-6">
+                <span className={`block h-1 w-10 rounded-full ${h.accent}`} />
+                <p className="mt-5 font-display text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                  {h.label}
+                </p>
+                <p className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">
+                  {h.value}
+                </p>
+                <p className="mt-1 font-display text-sm text-muted-foreground">{h.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="faq" className="border-t bg-secondary/50">
