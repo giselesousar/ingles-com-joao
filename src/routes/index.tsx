@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ReservaForm } from "@/components/ReservaForm";
 import logo from "@/assets/logo.png.asset.json";
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Curso de 5 meses com 2 aulas ao vivo por semana, à noite. Para adultos e adolescentes. R$ 160.",
+          "Curso de 5 meses com 2 aulas ao vivo por semana, à noite. Para maiores de 16 anos. R$ 160 por mês.",
       },
       { property: "og:title", content: "Inglês com João" },
       {
@@ -29,23 +30,72 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const faqs = [
+const faqs: { q: string; a: ReactNode }[] = [
   {
     q: "Quem é o professor?",
-    a: "João Henrique Lima, tutor de inglês nível C2, certificado pela Seafield School of English, da Nova Zelândia.",
+    a: "As aulas são ministradas por João Henrique Lima, tutor de inglês com nível C2, certificado pela Seafield School of English (Auckland, Nova Zelândia).",
   },
-  { q: "Quanto custa?", a: "O curso custa R$ 160." },
   {
-    q: "Como funcionam as aulas?",
-    a: "São 2 aulas ao vivo por semana. Iniciantes: terça e quinta. Intermediários: quarta-feira, com 2 aulas seguidas.",
+    q: "Qual a duração do curso?",
+    a: "O curso tem duração de 5 meses, com aulas ao vivo toda semana. Ao final desse período, você recebe o certificado de conclusão.",
   },
-  { q: "Qual o horário das aulas?", a: "À noite, a partir das 19h." },
-  { q: "Tem certificado?", a: "Sim! Você recebe certificado ao concluir o curso." },
+  {
+    q: "Para qual faixa etária o curso é indicado?",
+    a: "O curso é voltado para pessoas com mais de 16 anos, tanto para quem está começando do zero quanto para quem já tem uma base e quer evoluir.",
+  },
+  {
+    q: "Quantos alunos há por turma?",
+    a: "As turmas são pequenas, com 4 alunos. Assim, o professor consegue dar atenção a cada um e há espaço para você praticar e tirar dúvidas durante a aula.",
+  },
   {
     q: "Tem contrato?",
-    a: "Não. Este é um curso casual de inglês, não possui contrato.",
+    a: "Não. Este é um curso casual de inglês, sem contrato.",
+  },
+  {
+    q: "Como funcionam as aulas?",
+    a: (
+      <>
+        As aulas são ao vivo pelo Google Meet, com 1 hora de duração, sempre à noite:
+        <ul className="mt-3 grid gap-2">
+          <li>
+            <span className="font-semibold text-foreground">Iniciantes:</span> terças e
+            quintas, em duas turmas: às 19h30 ou às 20h30
+          </li>
+          <li>
+            <span className="font-semibold text-foreground">Intermediários:</span>{" "}
+            quartas-feiras, das 19h30 às 21h30 (2 aulas seguidas)
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    q: "O que preciso para assistir às aulas?",
+    a: "Você só precisa de um microfone, para conseguir participar e praticar a conversação. A câmera não é obrigatória, e você pode assistir tanto pelo celular quanto pelo computador.",
+  },
+  {
+    q: "As aulas ficam gravadas? E se eu faltar?",
+    a: "Não. As aulas não são gravadas e não há reposição. Por isso, antes de se matricular, confira se os horários cabem na sua rotina.",
+  },
+  {
+    q: "Como tiro dúvidas e interajo fora das aulas?",
+    a: "Fora do horário das aulas, você pode tirar dúvidas e interagir com o professor pelo Google Classroom, que funciona como o canal de comunicação do curso.",
+  },
+  {
+    q: "Quanto custa e como pagar?",
+    a: "O curso custa R$ 160 por mês, pagos via Pix.",
+  },
+  {
+    q: "O material do curso é pago?",
+    a: "Não. O material é totalmente gratuito e segue a linha de livros Empower, da Cambridge, uma coleção reconhecida no ensino de inglês.",
+  },
+  {
+    q: "Tem certificado?",
+    a: "Sim! Ao concluir o curso, você recebe um certificado de conclusão.",
   },
 ];
+
+const faqColumns = [faqs.slice(0, 6), faqs.slice(6)];
 
 const facts = [
   { n: "5", l: "meses de curso" },
@@ -101,20 +151,35 @@ function Index() {
       </section>
 
       <section id="faq" className="border-t bg-secondary/50">
-        <div className="mx-auto max-w-3xl px-6 py-24">
-          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Perguntas frequentes</h2>
-          <Accordion type="single" collapsible className="mt-10">
-            {faqs.map((f) => (
-              <AccordionItem key={f.q} value={f.q}>
-                <AccordionTrigger className="py-5 text-left text-lg font-semibold">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="font-display text-base text-muted-foreground">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
+        <div className="mx-auto max-w-5xl px-6 py-24">
+          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+            Perguntas frequentes
+          </h2>
+          <div className="mt-10 grid md:grid-cols-2">
+            {faqColumns.map((column, i) => (
+              <Accordion
+                key={i}
+                type="single"
+                collapsible
+                className={
+                  i === 0
+                    ? "md:pr-10"
+                    : "md:border-l md:border-border md:pl-10"
+                }
+              >
+                {column.map((f) => (
+                  <AccordionItem key={f.q} value={f.q}>
+                    <AccordionTrigger className="py-5 text-left text-lg font-semibold">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="font-display text-base text-muted-foreground">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             ))}
-          </Accordion>
+          </div>
         </div>
       </section>
 
@@ -123,7 +188,7 @@ function Index() {
           Pronto para começar a falar?
         </h2>
         <p className="mt-4 font-display text-lg text-muted-foreground">
-          5 meses · 2 aulas ao vivo por semana · R$ 160 · com certificado
+          5 meses · 2 aulas ao vivo por semana · R$ 160 por mês · com certificado
         </p>
         <p className="mt-3 font-display text-sm text-muted-foreground">
           Este é um curso casual de inglês, não possui contrato.
