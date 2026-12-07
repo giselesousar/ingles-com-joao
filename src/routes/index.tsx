@@ -216,7 +216,7 @@ function Index() {
 
       <section id="reserva" className="mx-auto max-w-3xl px-6 py-24 text-center">
         <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-          Pronto para começar a falar?
+          Dê o primeiro passo para falar inglês
         </h2>
         <div className="mt-10">
           <ReservaForm />
