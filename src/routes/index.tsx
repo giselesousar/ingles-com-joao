@@ -187,12 +187,6 @@ function Index() {
         <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
           Pronto para começar a falar?
         </h2>
-        <p className="mt-4 font-display text-lg text-muted-foreground">
-          5 meses · 2 aulas ao vivo por semana · R$ 160 por mês · com certificado
-        </p>
-        <p className="mt-3 font-display text-sm text-muted-foreground">
-          Este é um curso casual de inglês, não possui contrato.
-        </p>
         <div className="mt-10">
           <ReservaForm />
         </div>
