@@ -65,9 +65,9 @@ export function ReservaForm() {
                   <Info className="h-4 w-4" />
                 </button>
               </TooltipTrigger>
-              <TooltipContent side="top" className="max-w-60 text-center leading-relaxed">
-                Informe o nível que você acha que tem. Antes do início do curso, o professor faz
-                uma avaliação para confirmar a turma ideal.
+              <TooltipContent side="top" className="max-w-72 text-center leading-relaxed">
+                Escolha o nível que acredita ter. Não se preocupe com a precisão: o professor faz
+                uma avaliação antes do início para confirmar a turma ideal para você.
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
