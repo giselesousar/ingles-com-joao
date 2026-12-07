@@ -41,6 +41,10 @@ const faqs = [
   },
   { q: "Qual o horário das aulas?", a: "À noite, a partir das 19h." },
   { q: "Tem certificado?", a: "Sim! Você recebe certificado ao concluir o curso." },
+  {
+    q: "Tem contrato?",
+    a: "Não. Este é um curso casual de inglês, não possui contrato.",
+  },
 ];
 
 const facts = [
@@ -120,6 +124,9 @@ function Index() {
         </h2>
         <p className="mt-4 font-display text-lg text-muted-foreground">
           5 meses · 2 aulas ao vivo por semana · R$ 160 · com certificado
+        </p>
+        <p className="mt-3 font-display text-sm text-muted-foreground">
+          Este é um curso casual de inglês, não possui contrato.
         </p>
         <div className="mt-10">
           <ReservaForm />
