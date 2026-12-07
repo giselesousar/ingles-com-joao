@@ -1,5 +1,12 @@
 import { useState, type FormEvent } from "react";
+import { Info } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function ReservaForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -42,13 +49,34 @@ export function ReservaForm() {
         E-mail
         <input name="email" type="email" required maxLength={200} className={input} />
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold">
-        Nível
-        <select name="nivel" className={input} defaultValue="iniciante">
+      <div className="grid gap-1.5">
+        <div className="flex items-center gap-2">
+          <label htmlFor="nivel" className="text-sm font-semibold">
+            Turma de interesse
+          </label>
+          <TooltipProvider delayDuration={200}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Mais sobre o nível"
+                  className="rounded-full text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Info className="h-4 w-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="top" className="max-w-60 text-center leading-relaxed">
+                Informe o nível que você acha que tem. Antes do início do curso, o professor faz
+                uma avaliação para confirmar a turma ideal.
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </div>
+        <select id="nivel" name="nivel" className={input} defaultValue="iniciante">
           <option value="iniciante">Iniciante (terça e quinta)</option>
           <option value="intermediario">Intermediário (quarta, 2 aulas seguidas)</option>
         </select>
-      </label>
+      </div>
       {status === "error" && (
         <p className="text-sm text-destructive">Não foi possível enviar. Tente novamente.</p>
       )}
