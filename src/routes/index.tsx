@@ -215,24 +215,26 @@ function Index() {
         </div>
       </section>
 
-      <section id="reserva" className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+      <section id="reserva" className="mx-auto max-w-5xl px-6 py-24">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">
           Dê o primeiro passo para falar inglês
         </h2>
-        <div className="mt-10">
-          <ReservaForm />
-        </div>
-        <div className="mx-auto mt-16 max-w-md border-t pt-8">
-          <p className="font-display text-base text-muted-foreground">
-            Ficou com alguma dúvida antes de se inscrever? Escreva para o João.
-          </p>
-          <a
-            href="mailto:seuemail@exemplo.com"
-            className="mt-4 inline-flex items-center gap-2 text-lg font-semibold text-foreground transition hover:text-primary"
-          >
-            <Mail className="h-5 w-5 text-brand-red" />
-            seuemail@exemplo.com
-          </a>
+        <div className="mt-12 grid items-center gap-12 md:grid-cols-2 md:gap-16">
+          <div>
+            <ReservaForm />
+          </div>
+          <div className="border-t pt-8 text-center md:border-l md:border-t-0 md:pl-16 md:pt-0 md:text-left">
+            <p className="font-display text-base text-muted-foreground">
+              Ficou com alguma dúvida antes de se inscrever? Escreva para o João.
+            </p>
+            <a
+              href="mailto:seuemail@exemplo.com"
+              className="mt-4 inline-flex items-center gap-2 text-lg font-semibold text-foreground transition hover:text-primary"
+            >
+              <Mail className="h-5 w-5 text-brand-red" />
+              seuemail@exemplo.com
+            </a>
+          </div>
         </div>
       </section>
 
