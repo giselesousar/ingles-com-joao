@@ -30,7 +30,7 @@ type Reserva = {
 type Status = "idle" | "sending" | "ok" | "error";
 
 const inputClassName =
-  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-ring";
+  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-hidden placeholder:text-muted-foreground focus:ring-2 focus:ring-ring";
 
 const umaLinha = (valor: string): string => valor.replace(/[\r\n]+/g, " ").trim();
 
@@ -122,7 +122,14 @@ export function ReservaForm() {
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label className="grid gap-1.5 text-xs font-semibold">
         Nome
-        <input name="name" required minLength={2} maxLength={120} className={inputClassName} />
+        <input
+          name="name"
+          required
+          minLength={2}
+          maxLength={120}
+          placeholder="Seu nome"
+          className={inputClassName}
+        />
       </label>
       <label className="grid gap-1.5 text-xs font-semibold">
         WhatsApp
@@ -138,7 +145,14 @@ export function ReservaForm() {
       </label>
       <label className="grid gap-1.5 text-xs font-semibold">
         E-mail
-        <input name="email" type="email" required maxLength={200} className={inputClassName} />
+        <input
+          name="email"
+          type="email"
+          required
+          maxLength={200}
+          placeholder="exemplo@email.com"
+          className={inputClassName}
+        />
       </label>
       <div className="grid gap-1.5">
         <div className="flex items-center gap-2">
