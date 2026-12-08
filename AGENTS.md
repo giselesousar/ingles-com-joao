@@ -3,9 +3,8 @@
 Projeto Next.js (App Router) com uma landing page e um formulário de inscrição.
 
 - A UI fica em `app/` e `components/`.
-- O envio da reserva passa por `lib/reservar.ts` e grava em `public.inscricoes` no Supabase.
-- `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` são variáveis de servidor. Não use o prefixo `NEXT_PUBLIC_` e não coloque a chave no browser.
-- `supabase/schema.sql` documenta a tabela. O app não roda migrations.
+- O envio da reserva passa por `lib/reservar.ts` e manda um e-mail para `EMAIL_TO`.
+- `EMAIL_TO`, `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` e `SMTP_PASS` são variáveis de servidor. Não use o prefixo `NEXT_PUBLIC_` e não coloque a senha no browser.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
