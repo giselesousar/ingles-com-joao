@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Open_Sans, Raleway } from "next/font/google";
+import { ThemeRoot } from "@/components/ThemeRoot";
 import { basePath } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const openSans = Open_Sans({
@@ -41,8 +43,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${openSans.variable} ${raleway.variable}`}>
-      <body>{children}</body>
+    <html lang="pt-BR" className={`${openSans.variable} ${raleway.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <ThemeRoot>{children}</ThemeRoot>
+      </body>
     </html>
   );
 }

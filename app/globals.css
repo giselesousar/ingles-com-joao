@@ -49,6 +49,7 @@
 }
 
 :root {
+  color-scheme: light;
   --brand-red: oklch(0.573 0.188 28.635); /* #d03b30 */
   --brand-blue: oklch(0.547 0.119 257.315); /* #4171b5 */
   --background: oklch(0.99 0.003 80);
@@ -63,6 +64,32 @@
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
   --ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.022 262);
+  --foreground: oklch(0.96 0.006 90);
+  --card: oklch(0.23 0.024 262);
+  --secondary: oklch(0.28 0.022 262);
+  --muted-foreground: oklch(0.78 0.02 257);
+  --accent: oklch(0.32 0.024 262);
+  --destructive: oklch(0.7 0.18 25);
+  --border: oklch(0.36 0.02 262);
+  --input: oklch(0.34 0.02 262);
+  --ring: oklch(0.65 0.08 257);
+}
+
+.logo-on-dark {
+  display: none;
+}
+
+.dark .logo-on-light {
+  display: none;
+}
+
+.dark .logo-on-dark {
+  display: block;
 }
 
 @keyframes accordion-down {
