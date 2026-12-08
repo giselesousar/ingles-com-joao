@@ -222,19 +222,13 @@ function Index() {
         <div className="mt-10">
           <ReservaForm />
         </div>
-      </section>
-
-      <section id="contato" className="border-t bg-secondary/50">
-        <div className="mx-auto max-w-3xl px-6 py-20 text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-            Fale com o professor
-          </h2>
-          <p className="mt-4 font-display text-lg text-muted-foreground">
+        <div className="mx-auto mt-16 max-w-md border-t pt-8">
+          <p className="font-display text-base text-muted-foreground">
             Ficou com alguma dúvida antes de se inscrever? Escreva para o João.
           </p>
           <a
             href="mailto:seuemail@exemplo.com"
-            className="mt-8 inline-flex items-center gap-3 rounded-md border bg-card px-6 py-4 text-lg font-semibold text-foreground transition hover:border-primary hover:text-primary"
+            className="mt-4 inline-flex items-center gap-2 text-lg font-semibold text-foreground transition hover:text-primary"
           >
             <Mail className="h-5 w-5 text-brand-red" />
             seuemail@exemplo.com
