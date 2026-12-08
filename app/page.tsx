@@ -1,4 +1,5 @@
 import { Faq } from "@/components/Faq";
+import { Feedbacks } from "@/components/Feedbacks";
 import { Hero } from "@/components/Hero";
 import { Highlights } from "@/components/Highlights";
 import { ReserveSection } from "@/components/ReserveSection";
@@ -28,6 +29,7 @@ export default function HomePage() {
 
       <Hero />
       <Highlights />
+      <Feedbacks />
       <Faq />
       <ReserveSection />
 

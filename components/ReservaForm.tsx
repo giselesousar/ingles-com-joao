@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent, type PointerEvent } from "react";
 import { Info } from "lucide-react";
 import {
   Tooltip,
@@ -14,7 +14,7 @@ const TURMAS = {
   intermediario: "Intermediário (quarta, 2 aulas seguidas)",
 } as const;
 
-const ACCESS_KEY = "649c72d9-cdaa-47a3-a038-06ced38f9f99";
+const ACCESS_KEY = "d2dec920-8593-4a45-a16e-a22dbe475467";
 const ENDPOINT = "https://api.web3forms.com/submit";
 const ASSUNTO = "Nova reserva de vaga — Inglês com João";
 
@@ -22,6 +22,7 @@ type Nivel = keyof typeof TURMAS;
 
 type Reserva = {
   nome: string;
+  nascimento: string;
   whatsapp: string;
   email: string;
   nivel: Nivel;
@@ -38,18 +39,112 @@ const campo = (formData: FormData, name: string): string => umaLinha(String(form
 
 const emailValido = (valor: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
 
+const mascaraWhatsapp = (valor: string): string => {
+  const digitos = valor.replace(/\D/g, "").slice(0, 11);
+
+  if (digitos.length === 0) return "";
+  if (digitos.length < 3) return `(${digitos}`;
+
+  const ddd = digitos.slice(0, 2);
+  const numero = digitos.slice(2);
+
+  if (numero.length <= 4) return `(${ddd}) ${numero}`;
+  if (digitos.length <= 10) return `(${ddd}) ${numero.slice(0, 4)}-${numero.slice(4)}`;
+
+  return `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`;
+};
+
+const whatsappValido = (valor: string): boolean => {
+  const digitos = valor.replace(/\D/g, "");
+  return digitos.length === 10 || digitos.length === 11;
+};
+
+const mascaraData = (valor: string): string => {
+  const digitos = valor.replace(/\D/g, "").slice(0, 8);
+  if (digitos.length <= 2) return digitos;
+  if (digitos.length <= 4) return `${digitos.slice(0, 2)}/${digitos.slice(2)}`;
+  return `${digitos.slice(0, 2)}/${digitos.slice(2, 4)}/${digitos.slice(4)}`;
+};
+
+const dataNascimentoValida = (valor: string): boolean => {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor);
+  if (!match) return false;
+
+  const dia = Number(match[1]);
+  const mes = Number(match[2]);
+  const ano = Number(match[3]);
+  const data = new Date(ano, mes - 1, dia);
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  return (
+    ano >= 1900 &&
+    data.getFullYear() === ano &&
+    data.getMonth() === mes - 1 &&
+    data.getDate() === dia &&
+    data <= hoje
+  );
+};
+
 const isNivel = (valor: string): valor is Nivel => valor === "iniciante" || valor === "intermediario";
+
+function AjudaTurma() {
+  const [aberta, setAberta] = useState(false);
+  const toque = useRef(false);
+
+  function onPointerDown(event: PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== "touch") return;
+    toque.current = true;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  function onPointerUp(event: PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== "touch") return;
+    setAberta((atual) => !atual);
+  }
+
+  function onClick(event: MouseEvent<HTMLButtonElement>) {
+    if (!toque.current) return;
+    toque.current = false;
+    event.preventDefault();
+  }
+
+  return (
+    <TooltipProvider delayDuration={200}>
+      <Tooltip open={aberta} onOpenChange={setAberta}>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            aria-label="Mais sobre o nível"
+            className="inline-flex rounded-full p-1 text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onClick={onClick}
+          >
+            <Info className="h-4 w-4" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="top" className="max-w-72 text-center leading-relaxed">
+          Escolha o nível que acredita ter. Não se preocupe com a precisão: o professor faz uma
+          avaliação antes do início para confirmar a turma ideal para você.
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
 
 const reservaValida = (reserva: {
   nome: string;
+  nascimento: string;
   whatsapp: string;
   email: string;
   nivel: string;
 }): reserva is Reserva =>
   reserva.nome.length >= 2 &&
   reserva.nome.length <= 120 &&
-  reserva.whatsapp.length >= 8 &&
-  reserva.whatsapp.length <= 30 &&
+  dataNascimentoValida(reserva.nascimento) &&
+  whatsappValido(reserva.whatsapp) &&
   reserva.email.length > 0 &&
   reserva.email.length <= 200 &&
   emailValido(reserva.email) &&
@@ -60,12 +155,23 @@ const envioAceito = (valor: unknown): boolean =>
 
 export function ReservaForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [nascimento, setNascimento] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+
+  function onNascimentoChange(event: ChangeEvent<HTMLInputElement>) {
+    setNascimento(mascaraData(event.target.value));
+  }
+
+  function onWhatsappChange(event: ChangeEvent<HTMLInputElement>) {
+    setWhatsapp(mascaraWhatsapp(event.target.value));
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const reserva = {
       nome: campo(formData, "name"),
+      nascimento: campo(formData, "nascimento"),
       whatsapp: campo(formData, "whatsapp"),
       email: campo(formData, "email"),
       nivel: campo(formData, "nivel"),
@@ -90,6 +196,7 @@ export function ReservaForm() {
           subject: ASSUNTO,
           name: reserva.nome,
           email: reserva.email,
+          data_nascimento: reserva.nascimento,
           whatsapp: reserva.whatsapp,
           turma: TURMAS[reserva.nivel],
           ...(formData.get("botcheck") ? { botcheck: true } : {}),
@@ -121,7 +228,7 @@ export function ReservaForm() {
       <input type="hidden" name="subject" value={ASSUNTO} />
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label className="grid gap-1.5 text-xs font-semibold">
-        Nome
+        Nome completo
         <input
           name="name"
           required
@@ -132,14 +239,36 @@ export function ReservaForm() {
         />
       </label>
       <label className="grid gap-1.5 text-xs font-semibold">
+        Data de nascimento
+        <input
+          name="nascimento"
+          type="text"
+          inputMode="numeric"
+          autoComplete="bday"
+          required
+          minLength={10}
+          maxLength={10}
+          pattern="\d{2}/\d{2}/\d{4}"
+          placeholder="dd/mm/aaaa"
+          value={nascimento}
+          onChange={onNascimentoChange}
+          className={inputClassName}
+        />
+      </label>
+      <label className="grid gap-1.5 text-xs font-semibold">
         WhatsApp
         <input
           name="whatsapp"
           type="tel"
+          inputMode="numeric"
+          autoComplete="tel"
           required
-          minLength={8}
-          maxLength={30}
+          minLength={14}
+          maxLength={16}
+          pattern="\(\d{2}\) \d{4,5}-\d{4}"
           placeholder="(11) 99999-9999"
+          value={whatsapp}
+          onChange={onWhatsappChange}
           className={inputClassName}
         />
       </label>
@@ -159,23 +288,7 @@ export function ReservaForm() {
           <label htmlFor="nivel" className="text-xs font-semibold">
             Turma de interesse
           </label>
-          <TooltipProvider delayDuration={200}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  aria-label="Mais sobre o nível"
-                  className="rounded-full text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <Info className="h-4 w-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="top" className="max-w-72 text-center leading-relaxed">
-                Escolha o nível que acredita ter. Não se preocupe com a precisão: o professor faz
-                uma avaliação antes do início para confirmar a turma ideal para você.
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <AjudaTurma />
         </div>
         <select id="nivel" name="nivel" className={inputClassName} defaultValue="iniciante">
           <option value="iniciante">Iniciante (terça e quinta)</option>

@@ -15,7 +15,7 @@ export function Hero() {
       <p className="font-display text-xs uppercase tracking-[0.25em] text-brand-blue">
         Para adultos e adolescentes
       </p>
-      <h1 className="mt-5 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+      <h1 className="mt-5 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
         Fale inglês <span className="text-brand-red">de verdade</span>, no{" "}
         <span className="text-brand-blue">dia a dia.</span>
       </h1>
