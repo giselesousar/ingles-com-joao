@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Open_Sans, Raleway } from "next/font/google";
+import "./globals.css";
+
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-open-sans",
+  display: "swap",
+});
+
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-raleway",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Inglês com João — Conversação e inglês do dia a dia",
+  description:
+    "Curso de 5 meses com 2 aulas ao vivo por semana, à noite. Para maiores de 16 anos. R$ 160 por mês.",
+  openGraph: {
+    title: "Inglês com João",
+    description: "Conversação e inglês do dia a dia, ao vivo, 2x por semana.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="pt-BR" className={`${openSans.variable} ${raleway.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
