@@ -80,16 +80,8 @@
   --ring: oklch(0.65 0.08 257);
 }
 
-.logo-on-dark {
-  display: none;
-}
-
-.dark .logo-on-light {
-  display: none;
-}
-
-.dark .logo-on-dark {
-  display: block;
+.dark .logo {
+  filter: brightness(0) invert(1);
 }
 
 @keyframes accordion-down {
