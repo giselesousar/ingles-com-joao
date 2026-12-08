@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { Info } from "lucide-react";
-import { reservarVaga } from "@/lib/reservar";
 import {
   Tooltip,
   TooltipContent,
@@ -10,34 +9,120 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+const TURMAS = {
+  iniciante: "Iniciante (terça e quinta)",
+  intermediario: "Intermediário (quarta, 2 aulas seguidas)",
+} as const;
+
+const ACCESS_KEY = "649c72d9-cdaa-47a3-a038-06ced38f9f99";
+const ENDPOINT = "https://api.web3forms.com/submit";
+const ASSUNTO = "Nova reserva de vaga — Inglês com João";
+
+type Nivel = keyof typeof TURMAS;
+
+type Reserva = {
+  nome: string;
+  whatsapp: string;
+  email: string;
+  nivel: Nivel;
+};
+
 type Status = "idle" | "sending" | "ok" | "error";
 
 const inputClassName =
   "w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-ring";
+
+const umaLinha = (valor: string): string => valor.replace(/[\r\n]+/g, " ").trim();
+
+const campo = (formData: FormData, name: string): string => umaLinha(String(formData.get(name) ?? ""));
+
+const emailValido = (valor: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+
+const isNivel = (valor: string): valor is Nivel => valor === "iniciante" || valor === "intermediario";
+
+const reservaValida = (reserva: {
+  nome: string;
+  whatsapp: string;
+  email: string;
+  nivel: string;
+}): reserva is Reserva =>
+  reserva.nome.length >= 2 &&
+  reserva.nome.length <= 120 &&
+  reserva.whatsapp.length >= 8 &&
+  reserva.whatsapp.length <= 30 &&
+  reserva.email.length > 0 &&
+  reserva.email.length <= 200 &&
+  emailValido(reserva.email) &&
+  isNivel(reserva.nivel);
+
+const envioAceito = (valor: unknown): boolean =>
+  typeof valor === "object" && valor !== null && "success" in valor && valor.success === true;
 
 export function ReservaForm() {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const reserva = {
+      nome: campo(formData, "name"),
+      whatsapp: campo(formData, "whatsapp"),
+      email: campo(formData, "email"),
+      nivel: campo(formData, "nivel"),
+    };
+
+    if (!reservaValida(reserva)) {
+      setStatus("error");
+      return;
+    }
+
     setStatus("sending");
-    const result = await reservarVaga(new FormData(event.currentTarget));
-    setStatus(result.ok ? "ok" : "error");
+
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: ASSUNTO,
+          name: reserva.nome,
+          email: reserva.email,
+          whatsapp: reserva.whatsapp,
+          turma: TURMAS[reserva.nivel],
+          ...(formData.get("botcheck") ? { botcheck: true } : {}),
+        }),
+      });
+      const resultado: unknown = await response.json();
+      setStatus(envioAceito(resultado) ? "ok" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
   if (status === "ok") {
     return (
       <p className="rounded-lg border bg-secondary/50 p-8 text-xs font-semibold">
-        Vaga reservada! O João vai entrar em contato pelo WhatsApp. 🎉
+        Vaga reservada! Entraremos em contato com você. 🎉
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="mx-auto grid max-w-sm gap-4 text-left">
+    <form
+      action={ENDPOINT}
+      method="POST"
+      onSubmit={onSubmit}
+      className="mx-auto grid max-w-sm gap-4 text-left"
+    >
+      <input type="hidden" name="access_key" value={ACCESS_KEY} />
+      <input type="hidden" name="subject" value={ASSUNTO} />
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label className="grid gap-1.5 text-xs font-semibold">
         Nome
-        <input name="nome" required minLength={2} maxLength={120} className={inputClassName} />
+        <input name="name" required minLength={2} maxLength={120} className={inputClassName} />
       </label>
       <label className="grid gap-1.5 text-xs font-semibold">
         WhatsApp

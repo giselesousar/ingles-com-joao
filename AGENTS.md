@@ -3,8 +3,8 @@
 Projeto Next.js (App Router) com uma landing page e um formulário de inscrição.
 
 - A UI fica em `app/` e `components/`.
-- O envio da reserva passa por `lib/reservar.ts` e manda um e-mail para `EMAIL_TO`.
-- `EMAIL_TO`, `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` e `SMTP_PASS` são variáveis de servidor. Não use o prefixo `NEXT_PUBLIC_` e não coloque a senha no browser.
+- O site é estático (`output: 'export'` na pasta `out`) e o GitHub Pages publica em `/ingles-com-joao`.
+- A reserva é enviada no browser para `https://api.web3forms.com/submit`. A access key do Web3Forms fica no formulário, como o serviço exige. Não há servidor nem SMTP.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
