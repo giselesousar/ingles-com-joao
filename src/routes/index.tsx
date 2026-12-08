@@ -115,13 +115,13 @@ const highlights = [
     label: "Turmas pequenas",
     value: "4 alunos",
     detail: "por turma",
-    accent: "bg-brand-red",
+    accent: "bg-brand-blue",
   },
   {
     label: "Valor do curso",
     value: "R$ 160",
     detail: "por mês, pago via Pix",
-    accent: "bg-brand-blue",
+    accent: "bg-brand-red",
   },
 ];
 
@@ -165,19 +165,36 @@ function Index() {
 
       <section id="destaques" className="border-t">
         <div className="mx-auto max-w-5xl px-6 py-20">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {highlights.map((h) => (
-              <div key={h.label} className="rounded-xl border bg-card p-6">
-                <span className={`block h-1 w-10 rounded-full ${h.accent}`} />
-                <p className="mt-5 font-display text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                  {h.label}
-                </p>
-                <p className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">
-                  {h.value}
-                </p>
-                <p className="mt-1 font-display text-sm text-muted-foreground">{h.detail}</p>
-              </div>
-            ))}
+          <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map((h, i) => {
+              const filled = i % 2 === 0;
+              const red = h.accent === "bg-brand-red";
+              const box = filled
+                ? red
+                  ? "bg-brand-red border-brand-red text-primary-foreground"
+                  : "bg-brand-blue border-brand-blue text-primary-foreground"
+                : red
+                  ? "bg-card border-brand-red text-foreground"
+                  : "bg-card border-brand-blue text-foreground";
+              const valueTone = filled ? "" : red ? "text-brand-red" : "text-brand-blue";
+              return (
+                <div key={h.label} className={`relative rounded-2xl border-2 p-6 ${box}`}>
+                  <p className={`font-display text-xs uppercase tracking-[0.18em] ${filled ? "opacity-85" : "text-muted-foreground"}`}>
+                    {h.label}
+                  </p>
+                  <p className={`mt-2 text-3xl font-extrabold tracking-tight ${valueTone}`}>
+                    {h.value}
+                  </p>
+                  <p className={`mt-1 font-display text-sm ${filled ? "opacity-90" : "text-muted-foreground"}`}>
+                    {h.detail}
+                  </p>
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-[11px] left-8 h-5 w-5 rotate-45 border-b-2 border-r-2 ${box}`}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
