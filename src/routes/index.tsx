@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Mail } from "lucide-react";
 import { ReservaForm } from "@/components/ReservaForm";
 import logo from "@/assets/logo.png.asset.json";
 import {
@@ -220,6 +221,24 @@ function Index() {
         </h2>
         <div className="mt-10">
           <ReservaForm />
+        </div>
+      </section>
+
+      <section id="contato" className="border-t bg-secondary/50">
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+            Fale com o professor
+          </h2>
+          <p className="mt-4 font-display text-lg text-muted-foreground">
+            Ficou com alguma dúvida antes de se inscrever? Escreva para o João.
+          </p>
+          <a
+            href="mailto:seuemail@exemplo.com"
+            className="mt-8 inline-flex items-center gap-3 rounded-md border bg-card px-6 py-4 text-lg font-semibold text-foreground transition hover:border-primary hover:text-primary"
+          >
+            <Mail className="h-5 w-5 text-brand-red" />
+            seuemail@exemplo.com
+          </a>
         </div>
       </section>
 
