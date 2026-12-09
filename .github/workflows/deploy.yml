@@ -43,6 +43,9 @@ jobs:
       - name: Gerar o site estático
         run: npm run build
 
+      - name: Incluir o domínio personalizado
+        run: cp public/CNAME out/CNAME
+
       - name: Enviar o site
         uses: actions/upload-pages-artifact@v5
         with:

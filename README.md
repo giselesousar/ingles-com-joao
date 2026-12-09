@@ -18,4 +18,4 @@ npm run dev
 
 ## GitHub Pages
 
-O workflow publica a pasta `out` em `https://giselesousar.github.io/ingles-com-joao/`. Nas configurações do repositório, em Pages, a origem precisa ser GitHub Actions.
+O workflow publica a pasta `out` em `https://inglescomjoao.com`. Nas configurações do repositório, em Pages, a origem precisa ser GitHub Actions.

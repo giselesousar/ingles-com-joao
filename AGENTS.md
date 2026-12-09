@@ -3,7 +3,7 @@
 Projeto Next.js (App Router) com uma landing page e um formulário de inscrição.
 
 - A UI fica em `app/` e `components/`.
-- O site é estático (`output: 'export'` na pasta `out`) e o GitHub Pages publica em `/ingles-com-joao`.
+- O site é estático (`output: 'export'` na pasta `out`) e o GitHub Pages publica em `inglescomjoao.com`.
 - A reserva é enviada no browser para `https://api.web3forms.com/submit`. A access key do Web3Forms fica no formulário, como o serviço exige. Não há servidor nem SMTP.
 
 <!-- BEGIN:nextjs-agent-rules -->

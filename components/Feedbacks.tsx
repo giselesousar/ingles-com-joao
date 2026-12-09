@@ -4,7 +4,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { feedbacks } from "@/lib/feedbacks";
-import { basePath } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
@@ -164,7 +163,7 @@ function FeedbackDialog({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src={`${basePath}${item.image}`}
+              src={item.image}
               alt=""
               className={cn("size-12 shrink-0 rounded-full border-2 object-cover", border)}
             />
@@ -203,7 +202,7 @@ function FeedbackCard({
       <FeedbackQuote text={item.feedback} onShowMore={onShowMore} />
       <div className="mt-6 flex items-center gap-3">
         <img
-          src={`${basePath}${item.image}`}
+          src={item.image}
           alt=""
           className={cn("size-12 shrink-0 rounded-full border-2 object-cover", border)}
         />
